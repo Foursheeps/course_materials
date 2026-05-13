@@ -88,7 +88,7 @@ $$L(\beta) = -\frac{1}{N} \sum_{i: \delta_i=1} \left( X_i\beta - \log \sum_{j \i
 
 本节课关联文献阅读任务：
 
-* **文献 3**：Li, M. et al. Dual-energy CT deep learning radiomics to predict macrotrabecular-massive hepatocellular carcinoma. Radiology 308, e230255 (2023)【518545060510697†L30-L35】
+* **文献 3**：Li, M. et al. Dual-energy CT deep learning radiomics to predict macrotrabecular-massive hepatocellular carcinoma. Radiology 308, e230255 (2023). DOI 信息以生成材料前核验结果为准
   - 重点学习：深度学习影像组学方法、CNN 架构设计
 
 ### 实验步骤
@@ -99,6 +99,8 @@ $$L(\beta) = -\frac{1}{N} \sum_{i: \delta_i=1} \left( X_i\beta - \log \sum_{j \i
 4. 连接 MLP 分类/回归头
 5. 使用 Cox 损失训练模型
 6. 评估模型性能（C-index）
+
+本节的深度特征提取思想可作为第 8 节 TCIA 项目的扩展模型，与传统影像组学特征进行比较。
 
 ### 数据准备要点
 

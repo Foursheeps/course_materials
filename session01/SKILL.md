@@ -1,3 +1,17 @@
+---
+name: medical-image-env-setup
+description: Configure and verify the Python environment, course data files, and LLM API settings for the medical imaging agent course. Use when working on Session 01 environment setup, dependency checks, data availability checks, or DeepSeek and GLM API configuration.
+---
+
+# Session 01: 环境配置与数据可用性
+
+## 使用方式
+
+- 先调用 `setup_environment` 检查医学影像分析依赖是否可用。
+- 再调用 `check_data_availability` 确认课程示例数据是否存在。
+- 需要接入国产大模型时，调用 `configure_llm_api` 生成或验证 API 配置。
+- 返回结果应包含 `success` 字段，便于后续智能体流程判断是否继续执行。
+
 ## Skill: `setup_environment`
 
 ### 描述
@@ -133,7 +147,7 @@ def configure_llm_api(provider='deepseek', api_key=None, model_name=None):
     configs = {
         'deepseek': {
             'base_url': 'https://api.deepseek.com/anthropic',
-            'default_model': 'deepseek-v4-pro[1m]'
+            'default_model': 'your_model_name_from_official_docs'
         },
         'glm': {
             'base_url': 'https://open.bigmodel.cn/api/anthropic',

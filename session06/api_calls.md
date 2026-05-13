@@ -1,10 +1,68 @@
-# Session 6 调用接口说明
+# Session 6 调用接口说明：TCIA 数据准备与智能体技能化
 
-本节课主要涉及智能体框架搭建和技能注册调用接口。
+本节课的接口目标是把 TCIA: NSCLC-Radiomics 项目整理成可被智能体调用的稳定技能。课堂上可以使用真实 TCIA 数据，也可以使用本地 `data/img.nrrd`、`data/msk.nrrd` 演示模式。
 
-## 1. 技能基类接口
+## 1. TCIA 工作区接口
 
-### 1.1 Skill 抽象基类
+### 1.1 工作区目录约定
+
+```python
+from pathlib import Path
+
+def prepare_tcia_workspace(root="data/tcia_nsclc_radiomics"):
+    root = Path(root)
+    subdirs = [
+        "clinical",
+        "manifest",
+        "dicom",
+        "derived/masks",
+        "derived/nrrd",
+        "derived/features",
+        "outputs/qc",
+        "outputs/figures",
+        "outputs/logs",
+    ]
+    for subdir in subdirs:
+        (root / subdir).mkdir(parents=True, exist_ok=True)
+    return {"success": True, "workspace": str(root), "subdirs": subdirs}
+```
+
+### 1.2 患者索引表模板
+
+```python
+import pandas as pd
+
+INDEX_COLUMNS = [
+    "patient_id",
+    "ct_dir",
+    "rtstruct_path",
+    "seg_path",
+    "image_path",
+    "mask_path",
+    "clinical_row_id",
+    "time",
+    "event",
+    "split",
+]
+
+def create_patient_index_template(path):
+    df = pd.DataFrame(columns=INDEX_COLUMNS)
+    df.to_csv(path, index=False)
+    return {"success": True, "index_path": path, "columns": INDEX_COLUMNS}
+```
+
+## 2. 数据下载与组织说明
+
+TCIA 官方页面提供 NSCLC-Radiomics 集合信息、数据引用和下载入口。生成课程材料或课堂执行前，应以官方页面当前说明为准。
+
+推荐课堂流程：
+
+1. 教师提前下载一个小子集，避免课堂现场下载 35GB 以上数据。
+2. 学生按目录约定放置 DICOM、RTSTRUCT/SEG 和临床表。
+3. 不把原始 DICOM 提交到 Git 仓库。
+4. 用 `patient_index.csv` 管理路径和标签。
+
+## 3. 智能体技能基类
 
 ```python
 from abc import ABC, abstractmethod
@@ -14,220 +72,96 @@ class Skill(ABC):
     @property
     @abstractmethod
     def name(self) -> str:
-        """技能名称"""
         pass
 
     @property
     @abstractmethod
     def description(self) -> str:
-        """技能描述"""
         pass
 
     @abstractmethod
     def execute(self, **kwargs) -> Dict[str, Any]:
-        """执行技能"""
         pass
 ```
 
-### 1.2 技能实现示例
+## 4. 核心技能接口
+
+### 4.1 读取患者索引
 
 ```python
-class ExampleSkill(Skill):
-    @property
-    def name(self):
-        return "example_skill"
+def load_patient_index(index_path):
+    df = pd.read_csv(index_path)
+    required = {"patient_id", "image_path", "mask_path"}
+    missing = required - set(df.columns)
+    if missing:
+        return {"success": False, "error": f"missing columns: {sorted(missing)}"}
+    return {"success": True, "patient_index": df, "num_patients": len(df)}
+```
 
-    @property
-    def description(self):
-        return \"\"\"示例技能的功能描述。
-        输入: 参数说明
-        输出: 返回值说明
-        \"\"\"
+### 4.2 单患者影像读取
 
-    def execute(self, param1: str, param2: int = 42):
-        # 实现逻辑
-        return {
-            "success": True,
-            "result": f"Processed {param1} with {param2}"
+```python
+import os
+import SimpleITK as sitk
+
+def load_patient_image(row):
+    image_path = row.get("image_path")
+    mask_path = row.get("mask_path")
+    if not image_path or not os.path.exists(image_path):
+        return {"success": False, "error": f"image not found: {image_path}"}
+    if not mask_path or not os.path.exists(mask_path):
+        return {"success": False, "error": f"mask not found: {mask_path}"}
+
+    image = sitk.GetArrayFromImage(sitk.ReadImage(image_path))
+    mask = sitk.GetArrayFromImage(sitk.ReadImage(mask_path)).astype(bool)
+    return {
+        "success": True,
+        "patient_id": row.get("patient_id"),
+        "image_array": image,
+        "mask_array": mask,
+        "image_shape": image.shape,
+        "mask_shape": mask.shape,
+    }
+```
+
+### 4.3 ROI 质量检查
+
+```python
+def check_roi_quality(image_array, mask_array):
+    warnings = []
+    if image_array.shape != mask_array.shape:
+        warnings.append("image and mask shape mismatch")
+    roi_voxels = int(mask_array.sum())
+    if roi_voxels == 0:
+        warnings.append("empty ROI")
+    return {
+        "success": len(warnings) == 0,
+        "roi_voxels": roi_voxels,
+        "warnings": warnings,
+    }
+```
+
+## 5. 演示模式接口
+
+```python
+def create_demo_patient_index(output_path="demo_patient_index.csv"):
+    df = pd.DataFrame([
+        {
+            "patient_id": "DEMO-001",
+            "image_path": "../data/img.nrrd",
+            "mask_path": "../data/msk.nrrd",
+            "time": 24.0,
+            "event": 1,
+            "split": "demo",
         }
+    ])
+    df.to_csv(output_path, index=False)
+    return {"success": True, "index_path": output_path}
 ```
 
-## 2. 技能注册表接口
+演示模式只能用于验证接口，不可解释为真实预后结论。
 
-### 2.1 注册和获取技能
+## 6. 参考资料
 
-```python
-class SkillRegistry:
-    def __init__(self):
-        self._skills: Dict[str, Skill] = {}
-
-    def register(self, skill: Skill):
-        """注册技能"""
-        self._skills[skill.name] = skill
-
-    def get_skill(self, name: str) -> Skill:
-        """获取指定技能"""
-        return self._skills[name]
-
-    def list_skills(self) -> list:
-        """列出所有技能"""
-        return list(self._skills.keys())
-
-# 使用示例
-registry = SkillRegistry()
-registry.register(ExampleSkill())
-skill = registry.get_skill("example_skill")
-result = skill.execute(param1="test")
-```
-
-### 2.2 技能描述生成
-
-```python
-def get_skills_description(self) -> str:
-    """生成技能描述，用于 LLM 提示"""
-    desc = "可用技能列表:\n"
-    for name, skill in self._skills.items():
-        desc += f"\n- {skill.name}:\n"
-        desc += f"  {skill.description}\n"
-    return desc
-```
-
-## 3. 任务规划接口
-
-### 3.1 简单规划器（关键词匹配）
-
-```python
-class SimplePlanner:
-    def __init__(self, skill_registry):
-        self.skill_registry = skill_registry
-
-    def plan(self, user_request: str) -> list:
-        """根据用户请求生成执行计划"""
-        plan = []
-        request_lower = user_request.lower()
-
-        # 基于关键词的规则匹配
-        if '读取' in request_lower or '加载' in request_lower:
-            plan.append({"skill": "load_image", "args": {}})
-        if '可视化' in request_lower:
-            plan.append({"skill": "visualize", "args": {}})
-        if '特征' in request_lower:
-            plan.append({"skill": "extract_radiomics_features", "args": {}})
-
-        return plan
-```
-
-### 3.2 计划数据结构
-
-```python
-# 单步执行计划格式
-step = {
-    "skill": "skill_name",      # 技能名称
-    "args": {"param1": "value"}, # 参数字典
-    "depends_on": []             # 依赖的前置步骤
-}
-```
-
-## 4. 智能体执行引擎接口
-
-### 4.1 智能体类
-
-```python
-class MedicalImageAgent:
-    def __init__(self, skill_registry, planner):
-        self.skill_registry = skill_registry
-        self.planner = planner
-        self.memory: Dict[str, Any] = {}  # 记忆模块
-
-    def run(self, user_request: str) -> Dict[str, Any]:
-        """完整执行流程"""
-        # 1. 任务规划
-        plan = self.planner.plan(user_request)
-
-        # 2. 逐步执行
-        results = {}
-        for step in plan:
-            skill = self.skill_registry.get_skill(step['skill'])
-            args = step['args']
-
-            # 从记忆中填充参数
-            for key in ['image_array', 'mask_array']:
-                if key not in args and key in self.memory:
-                    args[key] = self.memory[key]
-
-            result = skill.execute(**args)
-            results[step['skill']] = result
-
-            # 更新记忆
-            if result.get('success'):
-                for key in ['image_array', 'mask_array', 'features_df']:
-                    if key in result:
-                        self.memory[key] = result[key]
-
-        return {
-            "success": True,
-            "plan": plan,
-            "results": results,
-            "memory": self.memory
-        }
-```
-
-### 4.2 记忆管理
-
-```python
-# 记忆存储的数据类型
-memory = {
-    "image_array": np.ndarray,      # 图像数组
-    "mask_array": np.ndarray,       # 掩码数组
-    "features_df": pd.DataFrame,    # 特征 DataFrame
-    "model": object,                # 训练好的模型
-    "metrics": dict,                # 评估指标
-}
-```
-
-## 5. Claude Code 集成接口
-
-### 5.1 环境变量配置
-
-```bash
-# Claude Code 配置
-export ANTHROPIC_BASE_URL=https://api.deepseek.com/anthropic
-export ANTHROPIC_AUTH_TOKEN=your_api_key
-export ANTHROPIC_MODEL=deepseek-v4-pro[1m]
-
-# 启动 Claude Code
-claude
-```
-
-### 5.2 使用 Claude Code 生成技能代码
-
-在 Claude Code 中输入：
-
-```
-帮我实现一个名为 train_survival_model 的技能，
-功能是使用影像组学特征训练 Cox 比例风险模型。
-输入: features_df (特征 DataFrame), time_col (生存时间列名), event_col (事件列名)
-输出: 包含训练好的模型和评估指标的字典
-```
-
-## 6. 完整的智能体使用示例
-
-```python
-# 1. 初始化技能注册表
-registry = SkillRegistry()
-registry.register(LoadImageSkill())
-registry.register(ExtractRadiomicsFeaturesSkill())
-registry.register(VisualizeSkill())
-
-# 2. 初始化规划器
-planner = SimplePlanner(registry)
-
-# 3. 创建智能体
-agent = MedicalImageAgent(registry, planner)
-
-# 4. 执行用户请求
-result = agent.run("帮我读取医学影像数据并提取影像组学特征")
-
-# 5. 查看结果
-print(f"提取特征数: {result['results']['extract_radiomics_features']['num_features']}")
-```
+- TCIA NSCLC-Radiomics: https://www.cancerimagingarchive.net/collection/nsclc-radiomics/
+- Data citation DOI: https://doi.org/10.7937/K9/TCIA.2015.PF0M9REI

@@ -1,3 +1,17 @@
+---
+name: medical-image-self-supervision
+description: Build SimCLR-style 3D medical image self-supervised models, run pretraining, transfer pretrained encoders, and compare model performance. Use when working on Session 05 medical image foundation models, contrastive learning, self-supervised pretraining, or transfer learning.
+---
+
+# Session 05: 医学影像自监督与大模型迁移
+
+## 使用方式
+
+- 使用 `build_simclr_model` 创建 3D CNN 编码器和投影头。
+- 使用 `pretrain_simclr` 执行自监督预训练，并保存 backbone 权重。
+- 使用 `transfer_pretrained_model` 将预训练编码器迁移到下游任务。
+- 使用 `compare_model_performance` 对比从头训练、预训练和迁移学习结果。
+
 ## Skill: `build_simclr_model`
 
 ### 描述

@@ -1,3 +1,17 @@
+---
+name: medical-image-io-visualization
+description: Load NRRD or NIfTI medical images, inspect metadata, visualize orthogonal planes, and compute ROI intensity statistics. Use when working on Session 02 image data reading, mask handling, visualization, or basic image statistics.
+---
+
+# Session 02: 医学影像读取与可视化
+
+## 使用方式
+
+- 先调用 `load_nrrd_image` 读取影像和可选掩码，并保留 spacing、origin、shape 等元信息。
+- 需要检查影像空间位置时，调用 `visualize_orthogonal_planes` 生成三正交平面可视化。
+- 需要描述 ROI 灰度分布时，调用 `compute_intensity_statistics`。
+- 所有下游技能应优先复用本文件输出的 `image_np`、`mask_np` 和空间元信息。
+
 ## Skill: `load_nrrd_image`
 
 ### 描述

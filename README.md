@@ -17,49 +17,49 @@ course_materials/
 │   ├── lecture.md      # 课程演讲手稿
 │   ├── example.ipynb   # 示例代码：环境配置与验证
 │   ├── api_calls.md    # 接口说明：环境配置与国产大模型集成
-│   └── skill.md        # 技能定义：环境配置相关技能
+│   └── SKILL.md        # 技能定义：环境配置相关技能
 │
 ├── session02/          # 第2节课：认识医学影像数据
 │   ├── lecture.md      # 课程演讲手稿
 │   ├── example.ipynb   # 示例代码：NRRD数据读取与可视化
 │   ├── api_calls.md    # 接口说明：SimpleITK与Matplotlib
-│   └── skill.md        # 技能定义：数据读取与可视化技能
+│   └── SKILL.md        # 技能定义：数据读取与可视化技能
 │
 ├── session03/          # 第3节课：传统影像组学分析
 │   ├── lecture.md      # 课程演讲手稿
 │   ├── example.ipynb   # 示例代码：特征提取与Cox建模
 │   ├── api_calls.md    # 接口说明：PyRadiomics与lifelines
-│   └── skill.md        # 技能定义：特征提取与建模技能
+│   └── SKILL.md        # 技能定义：特征提取与建模技能
 │
 ├── session04/          # 第4节课：深度学习影像组学
 │   ├── lecture.md      # 课程演讲手稿
 │   ├── example.ipynb   # 示例代码：3D CNN与端到端建模
 │   ├── api_calls.md    # 接口说明：PyTorch深度学习框架
-│   └── skill.md        # 技能定义：深度学习建模技能
+│   └── SKILL.md        # 技能定义：深度学习建模技能
 │
 ├── session05/          # 第5节课：医学影像大模型
 │   ├── lecture.md      # 课程演讲手稿
 │   ├── example.ipynb   # 示例代码：SimCLR自监督预训练与迁移
 │   ├── api_calls.md    # 接口说明：自监督学习与迁移学习
-│   └── skill.md        # 技能定义：大模型相关技能
+│   └── SKILL.md        # 技能定义：大模型相关技能
 │
-├── session06/          # 第6节课：医学影像智能体（上）
+├── session06/          # 第6节课：TCIA 数据准备与智能体技能化
 │   ├── lecture.md      # 课程演讲手稿
-│   ├── example.ipynb   # 示例代码：智能体框架与技能注册
-│   ├── api_calls.md    # 接口说明：技能调用与智能体执行
-│   └── skill.md        # 技能定义：智能体核心技能
+│   ├── example.ipynb   # 示例代码：TCIA 工作区、患者索引与技能注册
+│   ├── api_calls.md    # 接口说明：TCIA 数据准备与技能化
+│   └── SKILL.md        # 技能定义：TCIA 数据准备与单患者流程技能
 │
-├── session07/          # 第7节课：医学影像智能体（中）
+├── session07/          # 第7节课：LLM 规划与半自动批量分析
 │   ├── lecture.md      # 课程演讲手稿
-│   ├── example.ipynb   # 示例代码：DeepSeek LLM集成与规划
-│   ├── api_calls.md    # 接口说明：LLM API与任务规划
-│   └── skill.md        # 技能定义：LLM相关技能
+│   ├── example.ipynb   # 示例代码：TCIA 批量计划、执行日志与错误修复
+│   ├── api_calls.md    # 接口说明：LLM Planner 与计划执行
+│   └── SKILL.md        # 技能定义：LLM 批量规划与执行技能
 │
-└── session08/          # 第8节课：医学影像智能体（下）
-    ├── lecture.md      # 课程演讲手稿：总结与展望
-    ├── example.ipynb   # 示例代码：完整智能体与预后分析演示
-    ├── api_calls.md    # 接口说明：完整工作流调用
-    └── skill.md        # 技能定义：批量处理与评估技能
+└── session08/          # 第8节课：完整 TCIA 项目交付
+    ├── lecture.md      # 课程演讲手稿：项目交付与总结
+    ├── example.ipynb   # 示例代码：TCIA 预后建模、模型比较与报告生成
+    ├── api_calls.md    # 接口说明：完整项目工作流调用
+    └── SKILL.md        # 技能定义：项目交付、建模、比较与报告技能
 ```
 
 ## 每节课文件说明
@@ -71,7 +71,7 @@ course_materials/
 包含：
 - 课程要点和核心概念讲解
 - 方法原理和公式推导
-- 文献引用（使用特定格式标注）
+- 文献引用（使用真实来源、DOI 或官方链接）
 - 关联阅读任务指引
 - 实验内容说明
 
@@ -92,9 +92,11 @@ course_materials/
 - 国产大模型（DeepSeek/GLM）配置方法
 - Claude Code 集成说明
 
-### 4. skill.md - 技能定义说明
+### 4. SKILL.md - 技能定义说明
 
 包含：
+- 标准 YAML frontmatter（`name` 与 `description`）
+- 本节技能的推荐使用顺序
 - 技能名称和功能描述
 - 输入输出参数说明
 - 实现思路和代码示例
@@ -116,12 +118,12 @@ pip install pydicom SimpleITK pyradiomics torch torchvision \
 
 ### 国产大模型配置
 
-使用 DeepSeek API 示例：
+使用 DeepSeek API 示例（模型名以官方文档当前说明为准）：
 
 ```bash
 export ANTHROPIC_BASE_URL=https://api.deepseek.com/anthropic
 export ANTHROPIC_AUTH_TOKEN=your_api_key_here
-export ANTHROPIC_MODEL=deepseek-v4-pro[1m]
+export ANTHROPIC_MODEL=your_model_name_from_official_docs
 ```
 
 ## 测试数据
@@ -138,11 +140,11 @@ export ANTHROPIC_MODEL=deepseek-v4-pro[1m]
 1. 阅读 lecture.md 理解理论知识
 2. 运行 example.ipynb 完成实验
 3. 参考 api_calls.md 进行接口调用
-4. 查看 skill.md 设计和扩展技能
+4. 查看 SKILL.md 设计和扩展技能
 
-### 方式 2: 直接运行完整智能体
+### 方式 2: 运行完整 TCIA 项目演示
 
-从 session08 开始，直接运行完整的医学影像智能体：
+从 session08 开始，运行完整项目工作流。若未准备 TCIA 数据，Notebook 应切换到本地轻量演示模式：
 
 ```bash
 cd course_materials/session08
@@ -158,7 +160,7 @@ jupyter notebook example.ipynb
 claude
 
 # 在 Claude Code 中输入
-"使用 session08 的智能体对 data 目录的影像进行预后分析"
+"使用 session07 的规划器为 TCIA NSCLC-Radiomics 生成小批量分析计划，并在 session08 导出项目报告"
 ```
 
 ## 课程产出

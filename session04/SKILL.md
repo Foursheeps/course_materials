@@ -1,3 +1,17 @@
+---
+name: deep-radiomics-modeling
+description: Build and train 3D CNN models for medical image feature extraction and survival prediction, then export learned deep features. Use when working on Session 04 deep learning radiomics, PyTorch 3D CNN modeling, or end-to-end prognosis prediction.
+---
+
+# Session 04: 深度学习影像组学
+
+## 使用方式
+
+- 使用 `build_3d_cnn_model` 构建 3D CNN 特征提取器和生存预测头。
+- 使用 `train_survival_model` 训练模型，并记录损失、C-index 和训练配置。
+- 需要迁移到传统建模流程时，调用 `extract_deep_features` 导出深度特征。
+- 训练和推理流程应显式处理输入通道、张量维度和设备选择。
+
 ## Skill: `build_3d_cnn_model`
 
 ### 描述

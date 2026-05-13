@@ -102,7 +102,7 @@ $$L = \frac{1}{M} \sum_{i \in \text{masked}} \|x_i - \hat{x}_i\|^2$$
 
 ### 4.2 Merlin：CT 视觉语言基础模型
 
-Merlin 是专为 CT 影像设计的大型视觉语言基础模型【518545060510697†L20-L25】：
+Merlin 是专为 CT 影像设计的大型视觉语言基础模型：
 
 * **数据规模**：百万级 3D CT 扫描 + 放射科报告
 * **模型架构**：3D CNN 图像编码器 + Transformer 文本编码器
@@ -150,7 +150,7 @@ Merlin 是专为 CT 影像设计的大型视觉语言基础模型【518545060510
 
 本节课关联文献阅读任务：
 
-* **文献 2**：Azizi, S. et al. Robust and data-efficient generalization of self-supervised machine learning for diagnostic imaging. Nat. Biomed. Eng. 7, 756-779 (2023)【518545060510697†L10-L15】
+* **文献 2**：Azizi, S. et al. Robust and data-efficient generalization of self-supervised machine learning for diagnostic imaging. *Nature Biomedical Engineering* 7, 756-779 (2023). https://doi.org/10.1038/s41551-023-01049-7
   - 重点学习：自监督预训练在医学影像中的应用、数据效率分析
 
 ### 实验步骤
@@ -161,6 +161,8 @@ Merlin 是专为 CT 影像设计的大型视觉语言基础模型【518545060510
 4. 在模拟下游任务中微调
 5. 对比随机初始化 vs 预训练的性能差异
 
+本节的预训练和迁移学习思想将在第 8 节作为 TCIA 项目的可选扩展：学生可以比较传统影像组学特征、深度特征和预训练特征在同一项目流程中的表现。
+
 ### 预期产出
 
 * 预训练模型 checkpoint
@@ -169,6 +171,11 @@ Merlin 是专为 CT 影像设计的大型视觉语言基础模型【518545060510
 
 ## 7. 结语
 
-本节课介绍了医学影像自监督预训练方法，包括 SimCLR 对比学习和 MAE 掩码图像建模，以及多模态预训练。下三节课将讲解医学影像智能体，实现自动化的科研工作流。
+本节课介绍了医学影像自监督预训练方法，包括 SimCLR 对比学习和 MAE 掩码图像建模，以及多模态预训练。第 6-8 节将把前面形成的单例分析能力迁移到 TCIA: NSCLC-Radiomics 项目中，完成数据准备、智能体规划和项目报告交付。
 
 **预习提示**：请在第六节课前了解智能体（Agent）的基本概念，包括工具调用、任务规划和记忆机制。
+
+## 参考文献
+
+1. Azizi, S. et al. Robust and data-efficient generalization of self-supervised machine learning for diagnostic imaging. *Nature Biomedical Engineering* 7, 756-779 (2023). https://doi.org/10.1038/s41551-023-01049-7.
+2. Blankemeier, L. et al. Merlin: a computed tomography vision-language foundation model and dataset. *Nature* 652, 1318-1328 (2026). https://doi.org/10.1038/s41586-026-10181-8.

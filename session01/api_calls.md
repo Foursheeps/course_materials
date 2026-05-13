@@ -19,7 +19,7 @@ pip install pydicom SimpleITK pyradiomics torch torchvision lifelines scikit-lea
 
 ## 2. Claude Code 与 DeepSeek 大模型集成接口
 
-Claude Code 是一个在终端运行的 AI 编程助手【518545060510697†L64-L65】。要将 Claude Code 切换为使用 DeepSeek 模型，需要在运行前配置一系列环境变量，将 Anthropic API 的终端点指向 DeepSeek 平台【518545060510697†L68-L83】。
+Claude Code 可通过兼容 Anthropic API 的服务接入部分第三方或国产大模型。DeepSeek 官方文档提供了 Anthropic-compatible endpoint 示例；具体 endpoint、模型名和环境变量以官方文档当前版本为准。
 
 ### 关键环境变量
 
@@ -27,10 +27,10 @@ Claude Code 是一个在终端运行的 AI 编程助手【518545060510697†L64-
 |----------|------|--------|
 | `ANTHROPIC_BASE_URL` | API 基础 URL，指向 DeepSeek 的 Anthropic API 代理 | `https://api.deepseek.com/anthropic` |
 | `ANTHROPIC_AUTH_TOKEN` | DeepSeek 平台生成的访问密钥 | `sk-xxxxxxxxxxxxxxxx` |
-| `ANTHROPIC_MODEL` | 默认使用的模型名称 | `deepseek-v4-pro[1m]` |
-| `ANTHROPIC_DEFAULT_OPUS_MODEL` | Opus 级别模型 | `deepseek-v4-pro[1m]` |
-| `ANTHROPIC_DEFAULT_SONNET_MODEL` | Sonnet 级别模型 | `deepseek-v4-pro` |
-| `CLAUDE_CODE_SUBAGENT_MODEL` | 子代理模型 | `deepseek-v4-flash` |
+| `ANTHROPIC_MODEL` | 默认使用的模型名称 | `your_model_name_from_official_docs` |
+| `ANTHROPIC_DEFAULT_OPUS_MODEL` | Opus 级别模型 | `your_model_name_from_official_docs` |
+| `ANTHROPIC_DEFAULT_SONNET_MODEL` | Sonnet 级别模型 | `your_model_name_from_official_docs` |
+| `CLAUDE_CODE_SUBAGENT_MODEL` | 子代理模型 | `your_model_name_from_official_docs` |
 | `CLAUDE_CODE_EFFORT_LEVEL` | 推理努力程度 | `max` |
 
 ### 示例配置（Linux/Mac）
@@ -39,10 +39,10 @@ Claude Code 是一个在终端运行的 AI 编程助手【518545060510697†L64-
 # DeepSeek API 配置
 export ANTHROPIC_BASE_URL=https://api.deepseek.com/anthropic
 export ANTHROPIC_AUTH_TOKEN=your_deepseek_api_key_here
-export ANTHROPIC_MODEL=deepseek-v4-pro[1m]
-export ANTHROPIC_DEFAULT_OPUS_MODEL=deepseek-v4-pro[1m]
-export ANTHROPIC_DEFAULT_SONNET_MODEL=deepseek-v4-pro
-export CLAUDE_CODE_SUBAGENT_MODEL=deepseek-v4-flash
+export ANTHROPIC_MODEL=your_model_name_from_official_docs
+export ANTHROPIC_DEFAULT_OPUS_MODEL=your_model_name_from_official_docs
+export ANTHROPIC_DEFAULT_SONNET_MODEL=your_model_name_from_official_docs
+export CLAUDE_CODE_SUBAGENT_MODEL=your_model_name_from_official_docs
 export CLAUDE_CODE_EFFORT_LEVEL=max
 ```
 
@@ -51,12 +51,12 @@ export CLAUDE_CODE_EFFORT_LEVEL=max
 ```powershell
 $env:ANTHROPIC_BASE_URL = "https://api.deepseek.com/anthropic"
 $env:ANTHROPIC_AUTH_TOKEN = "your_deepseek_api_key_here"
-$env:ANTHROPIC_MODEL = "deepseek-v4-pro[1m]"
+$env:ANTHROPIC_MODEL = "your_model_name_from_official_docs"
 ```
 
 ### 启动 Claude Code
 
-配置完成后，在项目目录下运行 `claude` 即可启动 Claude Code 并自动使用 DeepSeek 模型【518545060510697†L95-L99】：
+配置完成后，在项目目录下运行 `claude` 启动 Claude Code。是否成功接入 DeepSeek/GLM 取决于当前官方文档、账号权限和本地配置：
 
 ```bash
 cd your_project_directory

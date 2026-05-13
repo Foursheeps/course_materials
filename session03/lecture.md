@@ -134,7 +134,7 @@ $$h(t|X) = h_0(t) \exp(\beta_1 X_1 + \beta_2 X_2 + \dots + \beta_p X_p)$$
 
 本节课关联文献阅读任务：
 
-* **文献 4**：Xu, X. et al. Radiomic analysis of contrast-enhanced CT predicts microvascular invasion and outcome in hepatocellular carcinoma. J. Hepatol. 70, 1133–1144 (2019)【518545060510697†L40-L45】
+* **文献 4**：Xu, X. et al. Radiomic analysis of contrast-enhanced CT predicts microvascular invasion and outcome in hepatocellular carcinoma. Journal of Hepatology 70, 1133-1144 (2019). https://doi.org/10.1016/j.jhep.2019.02.023
   - 重点学习：传统影像组学完整流程、预后模型构建
 
 ### 实验步骤
@@ -145,6 +145,8 @@ $$h(t|X) = h_0(t) \exp(\beta_1 X_1 + \beta_2 X_2 + \dots + \beta_p X_p)$$
 4. 特征筛选（相关性分析 + LASSO）
 5. 构建 Cox 比例风险模型
 6. 计算 C-index 和绘制校准曲线
+
+本节输出的特征提取、标准化和 Cox 建模思路将在第 6-8 节迁移到 TCIA: NSCLC-Radiomics 批量项目中。
 
 ### 预期产出
 

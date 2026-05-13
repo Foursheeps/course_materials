@@ -1,3 +1,17 @@
+---
+name: radiomics-feature-modeling
+description: Extract radiomics features, standardize feature matrices, train Cox survival models, and plot Kaplan-Meier curves for medical imaging prognosis analysis. Use when working on Session 03 traditional radiomics feature extraction, survival modeling, or risk stratification.
+---
+
+# Session 03: 传统影像组学建模
+
+## 使用方式
+
+- 先调用 `extract_radiomics_features` 从影像和掩码提取特征。
+- 建模前调用 `standardize_features` 处理特征矩阵，避免量纲影响模型。
+- 使用 `build_cox_model` 完成 Cox 比例风险建模并计算 C-index。
+- 需要展示高低风险组差异时，调用 `plot_kaplan_meier`。
+
 ## Skill: `extract_radiomics_features`
 
 ### 描述
